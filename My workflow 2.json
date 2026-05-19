@@ -1,0 +1,162 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "27b5ffa5-adb3-40e5-aa97-e4993ba20b75",
+      "name": "When chat message received",
+      "webhookId": "371fc34a-7693-420f-b062-e9491f149cbb"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "674f4b57-d502-4bb6-a648-f82f038704f5",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatCohere",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "373d2552-69ff-4109-b370-a51989a98aaf",
+      "name": "Cohere Chat Model",
+      "credentials": {
+        "cohereApi": {
+          "id": "bA6EQU81pBcF4rsh",
+          "name": "Cohere account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        224,
+        208
+      ],
+      "id": "d53e2f2d-7690-42b5-9977-0c8d60735804",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Usa esta herramienta para obtener la lista de páginas disponibles en la documentación oficial de Flutter.",
+        "url": "https://docs.flutter.dev/sitemap.xml",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        368,
+        208
+      ],
+      "id": "e766cdb7-20b8-410b-a910-ee23c69efd3e",
+      "name": "obtener_sitemap_flutter"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Usa esta herramienta para leer una página específica de la documentación oficial de Flutter. Debes pasar una URL completa que empiece con https://docs.flutter.dev/",
+        "url": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('URL', `Usa esta herramienta para leer una página específica de la documentación oficial de Flutter.\n\nDebes proporcionar el parámetro url con una URL completa que empiece con https://docs.flutter.dev/\n\nEjemplo:\nhttps://docs.flutter.dev/cookbook/navigation/navigation-basics`, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        576,
+        176
+      ],
+      "id": "419322c9-afdc-47f0-99e5-5e0eb9015676",
+      "name": "leer_pagina_flutter"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cohere Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "obtener_sitemap_flutter": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "leer_pagina_flutter": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "bb2ade14-14bb-41ee-b8c7-9282c4f8481c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0185c58d34f74001207c8a50ed243d731def10f5b7523ecefeaefe518c0dcdb3"
+  },
+  "id": "HcdscPiRAWE3M58P",
+  "tags": []
+}
